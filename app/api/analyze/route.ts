@@ -128,9 +128,10 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json(parsed);
   } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
     console.error(err);
     return NextResponse.json(
-      { error: "Analysis failed. Check your API key and try again." },
+      { error: `Analysis failed: ${message}` },
       { status: 500 }
     );
   }
